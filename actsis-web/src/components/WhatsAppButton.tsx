@@ -18,7 +18,7 @@ export function WhatsAppButton({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Falar com um especialista no WhatsApp"
-        className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#00b07b] text-white shadow-xl shadow-black/40 transition-all duration-300 hover:scale-105 hover:bg-[#009668] focus:outline-none focus:ring-2 focus:ring-[#00b07b] focus:ring-offset-2 focus:ring-offset-zinc-950"
+        className="group flex h-14 w-14 items-center justify-center rounded-full bg-theme-accent text-theme-cta-text shadow-xl shadow-black/40 transition-all duration-300 hover:scale-105 hover:bg-theme-hover focus:outline-none focus:ring-2 focus:ring-theme-accent focus:ring-offset-2 focus:ring-offset-theme-bg"
       >
         <MessageCircle className="h-7 w-7 transition-transform group-hover:scale-110" />
       </a>

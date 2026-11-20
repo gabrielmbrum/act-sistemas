@@ -27,7 +27,7 @@ export function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full bg-gradient-to-b from-zinc-950/85 via-zinc-950/40 to-transparent backdrop-blur-[2px]">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full bg-gradient-to-b from-theme-bg/90 via-theme-surface/40 to-transparent backdrop-blur-[2px]">
       <div className="mx-auto flex h-20 items-center justify-between px-6 lg:justify-center lg:px-8">
         {/* Barra Mobile (Logo na esquerda, hambúrguer na direita) */}
         <div className="flex w-full items-center justify-between lg:hidden">
@@ -38,10 +38,10 @@ export function Header() {
             aria-label="Act Sistemas - Voltar ao início"
           >
             <Image
-              src="/images/logo-dark.png"
+              src="/images/logo-golden.png"
               alt="Act Sistemas"
-              width={130}
-              height={36}
+              width={260}
+              height={72}
               priority
               className="h-8 w-auto object-contain"
             />
@@ -51,7 +51,7 @@ export function Header() {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Fechar navegação" : "Abrir navegação"}
             aria-expanded={isOpen}
-            className="rounded-lg p-2 text-zinc-300 hover:bg-zinc-900/60 hover:text-white"
+            className="rounded-lg p-2 text-zinc-300 hover:bg-theme-surface/80 hover:text-theme-text"
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -67,10 +67,10 @@ export function Header() {
             aria-label="Act Sistemas - Voltar ao início"
           >
             <Image
-              src="/images/logo-dark.png"
+              src="/images/logo-golden.png"
               alt="Act Sistemas"
-              width={130}
-              height={36}
+              width={260}
+              height={72}
               priority
               className="h-8 w-auto object-contain"
             />
@@ -78,7 +78,7 @@ export function Header() {
 
           {/* Links Centrais */}
           <nav
-            className="flex items-center gap-6 xl:gap-7 text-[12.5px] font-light tracking-normal text-zinc-200"
+            className="flex items-center gap-6 xl:gap-7 text-[12.5px] font-light tracking-normal text-theme-text/90"
             aria-label="Navegação Principal"
           >
             <Link href="#sobre" className="transition-colors hover:text-white">
@@ -95,12 +95,12 @@ export function Header() {
                 <ChevronDown className="h-3 w-3 text-zinc-400 transition-transform duration-200 group-hover/dropdown:rotate-180 group-hover/dropdown:text-white" />
               </button>
 
-              <div className="invisible group-hover/dropdown:visible opacity-0 group-hover/dropdown:opacity-100 transition-all duration-200 absolute top-full left-0 mt-0.5 w-56 rounded-xl border border-zinc-800/80 bg-zinc-950/95 p-1.5 shadow-2xl backdrop-blur-md">
+              <div className="invisible group-hover/dropdown:visible opacity-0 group-hover/dropdown:opacity-100 transition-all duration-200 absolute top-full left-0 mt-0.5 w-56 rounded-xl border border-theme-border bg-theme-surface/95 p-1.5 shadow-2xl backdrop-blur-md">
                 {SERVICE_ITEMS.map(({ label, href }) => (
                   <Link
                     key={href}
                     href={href}
-                    className="block rounded-lg px-3 py-2 text-[12px] font-light text-zinc-300 transition-colors hover:bg-zinc-900 hover:text-[#00b07b]"
+                    className="block rounded-lg px-3 py-2 text-[12px] font-light text-theme-text/80 transition-colors hover:bg-theme-surface hover:text-theme-hover"
                   >
                     {label}
                   </Link>
@@ -121,7 +121,7 @@ export function Header() {
           <div className="flex items-center shrink-0 pl-1">
             <Link
               href="#contato"
-              className="rounded-full bg-[#00b07b] px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-white shadow-md shadow-black/40 transition-all hover:bg-[#009668] hover:scale-105 active:scale-95"
+              className="rounded-full bg-theme-accent px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-theme-cta-text shadow-md shadow-theme-accent/20 transition-all hover:bg-theme-hover hover:scale-105 active:scale-95"
             >
               Entre em Contato
             </Link>
@@ -133,10 +133,10 @@ export function Header() {
       {isOpen && (
         <div
           id="mobile-nav"
-          className="border-b border-zinc-800 bg-zinc-950/95 px-6 pt-3 pb-6 backdrop-blur-md lg:hidden"
+          className="border-b border-theme-surface bg-theme-bg/95 px-6 pt-3 pb-6 backdrop-blur-md lg:hidden"
         >
-          <nav className="flex flex-col space-y-2.5 text-sm font-light text-zinc-200" aria-label="Navegação Mobile">
-            <Link href="#sobre" onClick={closeMenu} className="px-3 py-2 rounded-md hover:bg-zinc-900">
+          <nav className="flex flex-col space-y-2.5 text-sm font-light text-theme-text/90" aria-label="Navegação Mobile">
+            <Link href="#sobre" onClick={closeMenu} className="px-3 py-2 rounded-md hover:bg-theme-surface">
               Sobre Nós
             </Link>
 
@@ -144,24 +144,24 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setIsServicesOpenMobile((prev) => !prev)}
-                className="flex w-full items-center justify-between px-3 py-2 rounded-md hover:bg-zinc-900 text-left"
+                className="flex w-full items-center justify-between px-3 py-2 rounded-md hover:bg-theme-surface text-left"
               >
                 <span>Serviços</span>
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-200 ${
-                    isServicesOpenMobile ? "rotate-180 text-[#00b07b]" : "text-zinc-400"
+                    isServicesOpenMobile ? "rotate-180 text-theme-accent" : "text-zinc-400"
                   }`}
                 />
               </button>
 
               {isServicesOpenMobile && (
-                <div className="ml-4 mt-1 flex flex-col space-y-1.5 border-l border-zinc-800 pl-3">
+                <div className="ml-4 mt-1 flex flex-col space-y-1.5 border-l border-theme-surface pl-3">
                   {SERVICE_ITEMS.map(({ label, href }) => (
                     <Link
                       key={href}
                       href={href}
                       onClick={closeMenu}
-                      className="py-1 text-xs text-zinc-300 hover:text-[#00b07b]"
+                      className="py-1 text-xs text-theme-text/80 hover:text-theme-hover"
                     >
                       {label}
                     </Link>
@@ -170,11 +170,11 @@ export function Header() {
               )}
             </div>
 
-            <Link href="#clientes" onClick={closeMenu} className="px-3 py-2 rounded-md hover:bg-zinc-900">
+            <Link href="#clientes" onClick={closeMenu} className="px-3 py-2 rounded-md hover:bg-theme-surface">
               Clientes
             </Link>
 
-            <Link href="#contato" onClick={closeMenu} className="px-3 py-2 rounded-md hover:bg-zinc-900">
+            <Link href="#contato" onClick={closeMenu} className="px-3 py-2 rounded-md hover:bg-theme-surface">
               Contatos
             </Link>
 
@@ -182,7 +182,7 @@ export function Header() {
               <Link
                 href="#contato"
                 onClick={closeMenu}
-                className="flex w-full items-center justify-center rounded-full bg-[#00b07b] px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-white shadow-md transition-all hover:bg-[#009668]"
+                className="flex w-full items-center justify-center rounded-full bg-theme-accent px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-theme-cta-text shadow-md transition-all hover:bg-theme-hover"
               >
                 Entre em Contato
               </Link>

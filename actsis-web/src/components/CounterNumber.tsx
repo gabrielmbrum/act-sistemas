@@ -51,20 +51,20 @@ export function CounterNumber({
     <div ref={ref} className="flex flex-col">
       <div className="flex items-baseline gap-1">
         {prefix && (
-          <span className="text-xl sm:text-2xl font-semibold text-[#00b07b]">
+          <span className="text-xl sm:text-2xl font-semibold text-theme-accent">
             {prefix}
           </span>
         )}
-        <span className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white tabular-nums">
+        <span className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-theme-text tabular-nums">
           {formattedCount}
         </span>
         {suffix && (
-          <span className="text-lg font-semibold text-[#00b07b]">
+          <span className="text-lg font-semibold text-theme-accent">
             {suffix}
           </span>
         )}
       </div>
-      <span className="mt-1.5 text-xs sm:text-sm font-light text-zinc-400 leading-snug">
+      <span className="mt-1.5 text-xs sm:text-sm font-light text-theme-text/70 leading-snug">
         {label}
       </span>
     </div>

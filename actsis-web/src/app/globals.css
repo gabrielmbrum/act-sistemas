@@ -1,48 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* ACT SISTEMAS — DARK PURPLE + GOLD */
 
-  /* Cor Oficial da Marca Actsis (extraída da logo: #00B07B) */
-  --color-brand: #00b07b;
-  --color-brand-primary: #00b07b;
-  --color-brand-dark: #00b07b;
-  --color-brand-hover: #009668;
+  --color-theme-bg: #08070d;
+  --color-theme-surface: #1b102d;
 
-  /* Neutros Escuros (Grafite / Slate) */
-  --color-surface-dark: #18181b;
-  --color-card-dark: #27272a;
-  --color-text-dark: #f4f4f5;
+  /* Identidade da marca */
+  --color-theme-accent: #f5a000;
+  --color-theme-hover: #ffb92e;
 
-  /* Neutros Claros */
-  --color-surface-light: #ffffff;
-  --color-surface-muted: #f8fafc;
-  --color-card-light: #ffffff;
-  --color-card-border: #e2e8f0;
-  --color-text-light: #18181b;
-  --color-text-muted-light: #52525b;
-  --color-text-muted-dark: #a1a1aa;
+  /* Botões */
+  --color-theme-cta-text: #08070d;
+
+  /* Tipografia */
+  --color-theme-text: #f5f3ff;
+  --color-theme-muted: #b8a5d6;
+
+  /* Estrutura */
+  --color-theme-border: #38244f;
 }
-
 :root {
-  --background: #18181b;
-  --foreground: #f4f4f5;
-  --card: #27272a;
-  --card-border: #3f3f46;
-  --muted: #a1a1aa;
-  --brand: #00b07b;
-  --brand-hover: #009668;
+  --background: var(--color-theme-bg);
+  --foreground: var(--color-theme-text);
+  --card: var(--color-theme-surface);
+  --card-border: var(--color-theme-border);
+  --muted: var(--color-theme-muted);
+  --brand: var(--color-theme-accent);
+  --brand-hover: var(--color-theme-hover);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #18181b;
-    --foreground: #f4f4f5;
-    --card: #27272a;
-    --card-border: #3f3f46;
-    --muted: #a1a1aa;
-    --brand: #00b07b;
-    --brand-hover: #009668;
+    --background: var(--color-theme-bg);
+    --foreground: var(--color-theme-text);
+    --card: var(--color-theme-surface);
+    --card-border: var(--color-theme-border);
+    --muted: var(--color-theme-muted);
+    --brand: var(--color-theme-accent);
+    --brand-hover: var(--color-theme-hover);
   }
 }
 
