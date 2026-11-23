@@ -1,0 +1,79 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { PAIN_POINTS } from "@/lib/content";
+
+export function PainPointsSection() {
+  return (
+    <section id="cenarios" className="relative w-full py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="rounded-3xl bg-theme-surface border border-theme-border p-8 md:p-12 lg:p-16 relative overflow-hidden">
+          {/* Brilho radial difuso sutil no fundo para profundidade */}
+          <div
+            className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-theme-accent/5 blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-theme-accent/5 blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start relative z-10">
+            {/* Coluna Esquerda: Posicionamento */}
+            <div className="lg:col-span-5 flex flex-col">
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-theme-text leading-tight">
+                Sua empresa não deveria perder tempo lutando contra o próprio sistema.
+              </h2>
+
+              <p className="mt-6 text-sm sm:text-base font-light text-theme-muted leading-relaxed">
+                É comum encontrar operações sólidas travadas por rotinas manuais, plataformas isoladas e relatórios que nunca fecham no prazo.
+              </p>
+
+              <p className="mt-4 text-sm sm:text-base font-light text-theme-muted leading-relaxed">
+                Na Act Sistemas, atuamos direto na raiz desses problemas — conectando seu ERP, automatizando fluxos e entregando visibilidade real para o seu time focar no que gera receita.
+              </p>
+
+              <div>
+                <Link
+                  href="#contato"
+                  className="inline-flex items-center gap-2 rounded-xl bg-theme-accent hover:bg-theme-hover text-theme-cta-text font-semibold px-6 py-3.5 transition-colors mt-8"
+                >
+                  <span>Falar com um especialista</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Coluna Direita: Grade 2x2 com os 4 Problemas */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
+              {PAIN_POINTS.map((item, index) => (
+                <motion.div
+                  key={item.number}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  className="flex flex-col"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-theme-accent text-theme-cta-text font-bold text-sm flex items-center justify-center mb-4">
+                    {item.number}
+                  </div>
+                  <h3 className="text-lg font-bold text-theme-text mb-2 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-theme-muted">
+                    {item.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default PainPointsSection;

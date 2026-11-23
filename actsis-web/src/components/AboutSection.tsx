@@ -28,18 +28,13 @@ export function AboutSection() {
             Mapeamos os desafios da sua rotina e entregamos a solução
           </h2>
 
-          {/* Subtítulo */}
-          <p className="mt-4 text-sm sm:text-base font-light text-theme-text/80 leading-relaxed max-w-2xl">
-            Nossa equipe de especialistas analisa os gargalos do seu negócio para arquitetar e desenvolver o sistema tecnológico ideal para sua empresa escalar.
-          </p>
-
           {/* Bloco de Destaque dos Projetos */}
           <div className="mt-8 border-l-2 border-theme-accent pl-4">
             <h3 className="text-base sm:text-lg font-medium text-theme-text">
               Experiência comprovada em cenários complexos
             </h3>
             <p className="mt-1 text-xs sm:text-sm font-light text-theme-text/70">
-              Atuamos de ponta a ponta, de customizações pontuais a grandes integrações, nossa equipe tem a maturidade técnica que a sua operação exige.
+              Atuamos de ponta a ponta, de customizações a grandes integrações, nossa equipe tem a maturidade técnica que a sua operação exige.
             </p>
           </div>
 

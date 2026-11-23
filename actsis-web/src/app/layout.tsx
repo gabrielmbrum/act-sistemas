@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { ContinuousBackground } from "@/components/ContinuousBackground";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import "./globals.css";
@@ -87,6 +88,7 @@ export default function RootLayout({
         <ContinuousBackground />
         <Header />
         <main className="flex-1 flex flex-col">{children}</main>
+        <Footer />
         <WhatsAppButton />
       </body>
     </html>

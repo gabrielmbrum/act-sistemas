@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 36" fill="none">
+  <path d="M14 6l10 20H4L14 6z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="14" cy="19" r="3" fill="currentColor"/>
+  <text x="36" y="24" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="1.5">VERTEX</text>
+</svg>

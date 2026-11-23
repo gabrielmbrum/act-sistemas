@@ -37,8 +37,8 @@ export function HeroSection() {
       {/* Seta Animada Inferior (Sem o texto "explorar") */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10">
         <a
-          href="#sobre"
-          aria-label="Ir para a seção Sobre Nós"
+          href="#cenarios"
+          aria-label="Ir para a próxima seção"
           className="flex items-center justify-center p-2 text-zinc-400 transition-colors hover:text-theme-hover"
         >
           <ChevronDown className="h-6 w-6 animate-bounce text-theme-accent" />

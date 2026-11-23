@@ -11,13 +11,13 @@ export function ContinuousBackground() {
 
   return (
     <div
-      className="fixed inset-0 -z-50 overflow-hidden pointer-events-none select-none"
+      className="fixed inset-0 -z-50 overflow-hidden pointer-events-none select-none bg-theme-bg"
       aria-hidden="true"
     >
-      {/* Imagem do Triângulo Roxo Contínua */}
+      {/* Imagem do Triângulo Roxo Contínua com 10% de opacidade */}
       <motion.div
         style={{ y }}
-        className="relative h-[115%] w-full will-change-transform"
+        className="relative h-[115%] w-full will-change-transform opacity-10"
       >
         <Image
           src="/images/triangle.jpg"
@@ -29,10 +29,6 @@ export function ContinuousBackground() {
           className="object-cover object-center"
         />
       </motion.div>
-
-      {/* Camadas de contraste translúcido para leitura perfeita dos textos em todas as seções */}
-      <div className="absolute inset-0 bg-theme-bg/65 backdrop-blur-[0.5px]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-theme-bg/75 via-transparent to-theme-bg/85" />
     </div>
   );
 }
