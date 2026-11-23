@@ -12,7 +12,7 @@ actsis-web/node_modules/
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-
+.agent/
 # Next.js Build, Cache e Saídas estáticas
 .next/
 actsis-web/.next/

@@ -4,6 +4,7 @@ PRINCIPAIS DO BR
 - https://www.senior.com.br/
 - https://ethosx.com/
 - https://www.totvs.com/
+- visum digital
 
 GRINGOS
 - https://argano.com/
