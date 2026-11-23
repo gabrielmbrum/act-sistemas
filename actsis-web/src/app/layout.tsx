@@ -76,14 +76,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${plusJakartaSans.variable} h-full antialiased`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${plusJakartaSans.variable} h-full antialiased`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-theme-bg text-theme-text selection:bg-theme-accent/30 selection:text-theme-text">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col font-sans bg-theme-bg text-theme-text selection:bg-theme-accent/30 selection:text-theme-text"
+      >
         {/* Fundo Contínuo Fixo com a Imagem Triangle (Triângulo Roxo) */}
         <ContinuousBackground />
         <Header />

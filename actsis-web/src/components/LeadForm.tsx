@@ -63,7 +63,7 @@ export function LeadForm() {
     <section
       id="contato"
       aria-label="Contato e Consultoria"
-      className="relative w-full py-20 md:py-28 px-4 sm:px-6 lg:px-8"
+      className="relative w-full py-20 md:py-28 px-4 sm:px-6 lg:px-8 scroll-mt-20 lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">

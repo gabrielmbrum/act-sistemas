@@ -10,7 +10,7 @@ export function ServiceGrid() {
   return (
     <section
       id="servicos"
-      className="relative w-full py-24 sm:py-32 px-6 sm:px-12 lg:px-20"
+      className="relative w-full py-24 sm:py-32 px-6 sm:px-12 lg:px-20 scroll-mt-20 lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-7xl">
         {/* Cabeçalho da Seção */}

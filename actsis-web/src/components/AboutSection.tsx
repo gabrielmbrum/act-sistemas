@@ -18,7 +18,7 @@ export function AboutSection() {
   return (
     <section
       id="sobre"
-      className="relative w-full py-24 sm:py-32 px-6 sm:px-12 lg:px-20"
+      className="relative w-full py-24 sm:py-32 px-6 sm:px-12 lg:px-20 scroll-mt-20 lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Coluna Esquerda: Textos e Métricas */}

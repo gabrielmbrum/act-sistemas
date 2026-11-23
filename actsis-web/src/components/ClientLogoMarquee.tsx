@@ -9,7 +9,7 @@ function LogoItem({ client }: { readonly client: ClientLogoItem }) {
 
   if (hasError) {
     return (
-      <span className="text-sm md:text-base font-bold tracking-wider text-theme-text/60 uppercase select-none hover:text-theme-text transition-colors whitespace-nowrap">
+      <span className="text-sm md:text-base font-bold tracking-wider text-theme-muted uppercase select-none hover:text-theme-text transition-colors whitespace-nowrap">
         {client.name}
       </span>
     );
@@ -41,7 +41,7 @@ export function ClientLogoMarquee() {
     <section
       id="clientes"
       aria-label="Clientes e Parceiros"
-      className="relative w-full border-y border-theme-accent bg-theme-surface/50 py-3 md:py-6 overflow-hidden"
+      className="relative w-full border-y border-theme-border/70 bg-theme-surface/40 py-5 md:py-8 overflow-hidden scroll-mt-20 lg:scroll-mt-24"
     >
       <style>{`
         @keyframes marquee-scroll {
@@ -54,15 +54,12 @@ export function ClientLogoMarquee() {
           will-change: transform;
           animation: marquee-scroll 35s linear infinite;
         }
-        .animate-marquee-track:hover {
-          animation-play-state: paused;
-        }
       `}</style>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Bloco de Texto Centralizado Acima do Carrossel */}
-        <div className="mb-2 md:mb-6 text-center">
-          <p className="text-xs md:text-sm font-medium text-theme-accent">
+        <div className="mb-3 md:mb-6 text-center">
+          <p className="text-xs md:text-sm font-semibold uppercase tracking-widest text-theme-muted">
             Alguns de nossos clientes e parceiros
           </p>
         </div>

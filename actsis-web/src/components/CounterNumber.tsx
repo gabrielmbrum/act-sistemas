@@ -19,7 +19,7 @@ export function CounterNumber({
   label,
 }: CounterNumberProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-40px" });
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
   const [count, setCount] = useState<number>(0);
 
   useEffect(() => {

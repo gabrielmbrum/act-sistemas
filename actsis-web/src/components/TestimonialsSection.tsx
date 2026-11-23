@@ -9,7 +9,7 @@ export function TestimonialsSection() {
     <section
       id="depoimentos"
       aria-label="Depoimentos de Clientes"
-      className="relative w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8"
+      className="relative w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 scroll-mt-20 lg:scroll-mt-24"
     >
       <div className="mx-auto max-w-7xl">
         {/* Cabeçalho Centralizado */}
@@ -29,7 +29,7 @@ export function TestimonialsSection() {
               key={testimonial.name}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.45, delay: index * 0.1 }}
               className="flex flex-col h-full rounded-2xl bg-theme-surface border border-theme-border hover:border-theme-accent/40 p-6 md:p-7 transition-colors duration-300"
             >

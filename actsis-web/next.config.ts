@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90],
   },
+  allowedDevOrigins: [
+    "192.168.0.70",
+    "192.168.0.*",
+    "*.loca.lt",
+    "*.trycloudflare.com",
+    "*.ngrok-free.app",
+    "*.ngrok.app",
+  ],
   turbopack: {
     rules: {
       "*.css": {
