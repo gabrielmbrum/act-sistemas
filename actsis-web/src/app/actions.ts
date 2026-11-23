@@ -1,9 +1,13 @@
 "use server";
 
+import fs from "node:fs";
+import path from "node:path";
+import { Resend } from "resend";
 import { z } from "zod";
 import { INTEREST_OPTIONS } from "@/lib/content";
+import { generateLeadEmailHtml, generateLeadEmailText } from "@/lib/emailTemplate";
 
-export const leadSchema = z.object({
+const leadSchema = z.object({
   name: z.string().trim().min(2, "Informe seu nome completo (mínimo 2 caracteres)."),
   email: z.string().trim().email("Informe um e-mail corporativo válido."),
   phone: z
@@ -64,22 +68,77 @@ export async function submitLeadAction(
     };
   }
 
-  // Registro estruturado no servidor — pronto para integração futura com Resend, CRM ou Webhook
-  console.log("==================================================");
-  console.log("🎯 [NOVO LEAD RECEBIDO — ACT SISTEMAS]");
-  console.log({
-    nome: result.data.name,
-    email: result.data.email,
-    telefone: result.data.phone,
-    empresa: result.data.company,
-    interesse: result.data.interest,
-    mensagem: result.data.message || "(sem mensagem)",
-    recebidoEm: new Date().toISOString(),
-  });
-  console.log("==================================================");
+  const apiKey = process.env.RESEND_KEY || process.env.RESEND_API_KEY;
 
-  return {
-    success: true,
-    message: "Solicitação recebida com sucesso! Nossa equipe entrará em contato em breve.",
-  };
+  if (!apiKey) {
+    console.error("❌ [RESEND] Variável RESEND_KEY não configurada no .env");
+    return {
+      success: false,
+      message: "Erro no servidor: chave do Resend (RESEND_KEY) não configurada.",
+    };
+  }
+
+  const resend = new Resend(apiKey);
+
+  // Remetente: usa onboarding@resend.dev no modo sandbox de testes
+  const fromEmail = process.env.EMAIL_FROM || "Act Sistemas <onboarding@resend.dev>";
+
+  // Destinatário: configurável via .env; fallback para g.brum@unesp.br (conta padrão inicial)
+  const toEmail = process.env.EMAIL_TO || process.env.CONTACT_EMAIL || "g.brum@unesp.br";
+
+  // Prepara o anexo da logo da empresa para embutir via CID no HTML do e-mail
+  const attachments: Array<{
+    filename: string;
+    content: Buffer;
+    contentType: string;
+    contentId: string;
+  }> = [];
+
+  try {
+    const logoPath = path.join(process.cwd(), "public", "images", "logo-golden.png");
+    if (fs.existsSync(logoPath)) {
+      const logoBuffer = fs.readFileSync(logoPath);
+      attachments.push({
+        filename: "logo-golden.png",
+        content: logoBuffer,
+        contentType: "image/png",
+        contentId: "actsis-logo",
+      });
+    }
+  } catch (err) {
+    console.warn("⚠️ [RESEND] Não foi possível ler o arquivo de logo para anexo:", err);
+  }
+
+  try {
+    const { data: resendData, error: resendError } = await resend.emails.send({
+      from: fromEmail,
+      to: toEmail,
+      replyTo: result.data.email,
+      subject: `🎯 Novo Lead: ${result.data.name} — ${result.data.company} (${result.data.interest})`,
+      html: generateLeadEmailHtml(result.data),
+      text: generateLeadEmailText(result.data),
+      attachments: attachments.length > 0 ? attachments : undefined,
+    });
+
+    if (resendError) {
+      console.error("❌ [RESEND ERROR]:", resendError);
+      return {
+        success: false,
+        message: `Falha no envio pelo Resend: ${resendError.message}`,
+      };
+    }
+
+    console.log("✅ [RESEND SUCESSO] E-mail enviado com ID:", resendData?.id);
+
+    return {
+      success: true,
+      message: "Solicitação recebida com sucesso! Nossa equipe entrará em contato em breve.",
+    };
+  } catch (err) {
+    console.error("❌ [SERVER ERROR]:", err);
+    return {
+      success: false,
+      message: "Ocorreu um erro inesperado ao processar sua solicitação. Tente novamente mais tarde.",
+    };
+  }
 }

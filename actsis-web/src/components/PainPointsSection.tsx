@@ -32,13 +32,13 @@ export function PainPointsSection() {
               </p>
 
               <p className="mt-4 text-sm sm:text-base font-light text-theme-muted leading-relaxed">
-                Na Act Sistemas, atuamos direto na raiz desses problemas — conectando seu ERP, automatizando fluxos e entregando visibilidade real para o seu time focar no que gera receita.
+                Na Act Sistemas, atuamos direto na raiz desses problemas, conectando seu ERP, automatizando fluxos e entregando visibilidade real para o seu time focar no que gera receita.
               </p>
 
-              <div>
+              <div className="hidden lg:block mt-8">
                 <Link
                   href="#contato"
-                  className="inline-flex items-center gap-2 rounded-xl bg-theme-accent hover:bg-theme-hover text-theme-cta-text font-semibold px-6 py-3.5 transition-colors mt-8"
+                  className="inline-flex items-center gap-2 rounded-xl bg-theme-accent hover:bg-theme-hover text-theme-cta-text font-semibold px-6 py-3.5 transition-colors"
                 >
                   <span>Falar com um especialista</span>
                   <ArrowRight className="w-4 h-4" />
@@ -47,27 +47,40 @@ export function PainPointsSection() {
             </div>
 
             {/* Coluna Direita: Grade 2x2 com os 4 Problemas */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
-              {PAIN_POINTS.map((item, index) => (
-                <motion.div
-                  key={item.number}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="flex flex-col"
+            <div className="lg:col-span-7 flex flex-col">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
+                {PAIN_POINTS.map((item, index) => (
+                  <motion.div
+                    key={item.number}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                    className="flex flex-col"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-theme-accent text-theme-cta-text font-bold text-sm flex items-center justify-center mb-4">
+                      {item.number}
+                    </div>
+                    <h3 className="text-lg font-bold text-theme-text mb-2 leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-theme-muted">
+                      {item.description}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Botão no Mobile (abaixo dos tópicos) */}
+              <div className="mt-10 lg:hidden">
+                <Link
+                  href="#contato"
+                  className="inline-flex items-center gap-2 rounded-xl bg-theme-accent hover:bg-theme-hover text-theme-cta-text font-semibold px-6 py-3.5 transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-theme-accent text-theme-cta-text font-bold text-sm flex items-center justify-center mb-4">
-                    {item.number}
-                  </div>
-                  <h3 className="text-lg font-bold text-theme-text mb-2 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-theme-muted">
-                    {item.description}
-                  </p>
-                </motion.div>
-              ))}
+                  <span>Falar com um especialista</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

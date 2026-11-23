@@ -27,6 +27,7 @@ function formatPhone(value: string): string {
 export function LeadForm() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<Record<string, string[]>>({});
+  const [serverError, setServerError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [isPending, startTransition] = useTransition();
 
@@ -40,14 +41,20 @@ export function LeadForm() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setErrors({});
+    setServerError(null);
 
     startTransition(async () => {
       const res = await submitLeadAction(form);
       if (res.success) {
         setIsSuccess(true);
         setForm(INITIAL_FORM);
-      } else if (res.fieldErrors) {
-        setErrors(res.fieldErrors);
+      } else {
+        if (res.fieldErrors) {
+          setErrors(res.fieldErrors);
+        }
+        if (res.message && !res.fieldErrors) {
+          setServerError(res.message);
+        }
       }
     });
   };
@@ -71,6 +78,7 @@ export function LeadForm() {
               <LeadFormFields
                 form={form}
                 errors={errors}
+                serverError={serverError}
                 isPending={isPending}
                 onChange={handleFieldChange}
                 onSubmit={handleSubmit}

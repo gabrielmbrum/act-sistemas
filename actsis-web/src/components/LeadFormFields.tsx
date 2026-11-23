@@ -14,6 +14,7 @@ export interface FormState {
 interface LeadFormFieldsProps {
   readonly form: FormState;
   readonly errors: Record<string, string[]>;
+  readonly serverError?: string | null;
   readonly isPending: boolean;
   readonly onChange: (field: keyof FormState, value: string) => void;
   readonly onSubmit: (e: FormEvent) => void;
@@ -25,6 +26,7 @@ const inputClass =
 export function LeadFormFields({
   form,
   errors,
+  serverError,
   isPending,
   onChange,
   onSubmit,
@@ -108,6 +110,12 @@ export function LeadFormFields({
         />
         {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message[0]}</p>}
       </div>
+
+      {serverError && (
+        <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400 leading-relaxed">
+          {serverError}
+        </div>
+      )}
 
       <div className="pt-2">
         <button

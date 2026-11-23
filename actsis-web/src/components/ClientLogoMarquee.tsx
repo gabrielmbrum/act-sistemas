@@ -19,8 +19,9 @@ function LogoItem({ client }: { readonly client: ClientLogoItem }) {
     <Image
       src={client.logoSrc}
       alt={client.name}
-      width={140}
+      width={160}
       height={36}
+      style={{ width: "auto" }}
       className="h-8 md:h-9 w-auto object-contain brightness-0 invert opacity-60 hover:opacity-100 transition-opacity duration-300"
       onError={() => setHasError(true)}
     />
@@ -40,7 +41,7 @@ export function ClientLogoMarquee() {
     <section
       id="clientes"
       aria-label="Clientes e Parceiros"
-      className="relative w-full border-y border-theme-accent bg-theme-surface/50 py-8 md:py-10 overflow-hidden"
+      className="relative w-full border-y border-theme-accent bg-theme-surface/50 py-3 md:py-6 overflow-hidden"
     >
       <style>{`
         @keyframes marquee-scroll {
@@ -60,9 +61,9 @@ export function ClientLogoMarquee() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Bloco de Texto Centralizado Acima do Carrossel */}
-        <div className="mb-6 md:mb-8 text-center">
+        <div className="mb-2 md:mb-6 text-center">
           <p className="text-xs md:text-sm font-medium text-theme-accent">
-            Mais que clientes, somos parceiros!
+            Alguns de nossos clientes e parceiros
           </p>
         </div>
 
