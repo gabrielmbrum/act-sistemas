@@ -20,19 +20,19 @@ export function PainPointsSection() {
             aria-hidden="true"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
             {/* Coluna Esquerda: Posicionamento */}
-            <div className="lg:col-span-5 flex flex-col">
+            <div className="lg:col-span-5 flex flex-col justify-center">
+              <span className="text-xs sm:text-[13px] font-normal uppercase tracking-[0.2em] text-theme-accent/90 mb-3 block">
+                OS OBSTÁCULOS
+              </span>
+
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-theme-text leading-tight">
                 Sua empresa não deveria perder tempo lutando contra o próprio sistema.
               </h2>
 
-              <p className="mt-6 text-sm sm:text-base font-light text-theme-muted leading-relaxed">
-                É comum encontrar operações sólidas travadas por rotinas manuais, plataformas isoladas e relatórios que nunca fecham no prazo.
-              </p>
-
-              <p className="mt-4 text-sm sm:text-base font-light text-theme-muted leading-relaxed">
-                Na Act Sistemas, atuamos direto na raiz desses problemas, conectando seu ERP, automatizando fluxos e entregando visibilidade real para o seu time focar no que gera receita.
+              <p className="mt-4 sm:mt-5 text-sm sm:text-base font-light text-theme-muted leading-relaxed max-w-md">
+                Empresas que crescem rápido acabam enfrentando desafios parecidos na sua operação.
               </p>
 
               <div className="hidden lg:block mt-8">
@@ -47,8 +47,8 @@ export function PainPointsSection() {
             </div>
 
             {/* Coluna Direita: Grade 2x2 com os 4 Problemas */}
-            <div className="lg:col-span-7 flex flex-col">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10">
+            <div className="lg:col-span-7 flex flex-col justify-center">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-9 sm:gap-y-10 gap-x-8 lg:gap-x-10">
                 {PAIN_POINTS.map((item, index) => (
                   <motion.div
                     key={item.number}
@@ -58,13 +58,15 @@ export function PainPointsSection() {
                     transition={{ duration: 0.4, delay: index * 0.1 }}
                     className="flex flex-col"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-theme-accent text-theme-cta-text font-bold text-sm flex items-center justify-center mb-4">
-                      {item.number}
+                    <div className="flex items-center gap-3.5 sm:gap-4 mb-3">
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-theme-accent text-theme-cta-text font-bold text-base sm:text-lg flex items-center justify-center shrink-0">
+                        {item.number}
+                      </div>
+                      <h3 className="text-xl sm:text-[22px] lg:text-2xl font-bold tracking-tight text-theme-text leading-snug">
+                        {item.title}
+                      </h3>
                     </div>
-                    <h3 className="text-lg font-bold text-theme-text mb-2 leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-theme-muted">
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-theme-muted">
                       {item.description}
                     </p>
                   </motion.div>

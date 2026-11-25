@@ -14,6 +14,7 @@ const INITIAL_FORM: FormState = {
   company: "",
   interest: INTEREST_OPTIONS[0],
   message: "",
+  website: "",
 };
 
 function formatPhone(value: string): string {

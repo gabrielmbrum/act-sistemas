@@ -19,40 +19,40 @@ export const SERVICES: readonly ServiceItem[] = [
     icon: "Layers",
     shortTitle: "Consultoria e Sustentação de ERP",
     description:
-      "Atuamos de ponta a ponta no seu ERP — da implantação modular ou completa ao suporte diário especializado e alocação de consultores para acelerar projetos dentro da sua operação.",
-    ctaLabel: "Explorar consultoria ERP",
+      "Atuamos de ponta a ponta no seu ERP, da implantação modular ao suporte diário especializado.",
+    ctaLabel: "Saiba Mais",
   },
   {
     slug: "integracoes-api",
     icon: "Workflow",
     shortTitle: "Integrações e Automação via API",
     description:
-      "Conectamos seu ERP a lojas virtuais, CRM, logística, Correios e notas fiscais (XML), eliminando digitação manual e centralizando vendas, estoque e entregas em tempo real.",
-    ctaLabel: "Explorar integrações",
+      "Conectamos seu ERP a lojas virtuais, CRM, logística, Correios e notas fiscais (XML).",
+    ctaLabel: "Saiba Mais",
   },
   {
     slug: "fabrica-de-software",
     icon: "AppWindow",
     shortTitle: "Fábrica de Software e Aplicativos",
     description:
-      "Desenvolvemos sistemas sob medida, portais web e aplicativos mobile moldados às regras do seu negócio para resolver gargalos onde softwares prontos não chegam.",
-    ctaLabel: "Explorar fábrica de software",
+      "Desenvolvemos sistemas sob medida, portais web e aplicativos mobile moldados às regras do seu negócio.",
+    ctaLabel: "Saiba Mais",
   },
   {
     slug: "power-bi",
     icon: "TrendingUp",
     shortTitle: "Inteligência de Dados com Power BI",
     description:
-      "Transformamos os dados do seu ERP em dashboards interativos e visuais no Power BI, dando clareza imediata para sua gestão tomar decisões rápidas e seguras.",
-    ctaLabel: "Explorar Power BI",
+      "Transformamos os dados do seu ERP em dashboards interativos facilitando sua tomada de decisões.",
+    ctaLabel: "Saiba Mais",
   },
   {
     slug: "infraestrutura-cloud",
     icon: "Cloud",
     shortTitle: "Infraestrutura e Migração Cloud",
     description:
-      "Planejamos e estruturamos ambientes em nuvem de alta disponibilidade para migrar sua operação física com segurança, escalabilidade e redução de custos.",
-    ctaLabel: "Explorar infraestrutura",
+      "Estruturamos ambientes em nuvem para migrar sua operação física com segurança, escalabilidade e redução de custos.",
+    ctaLabel: "Saiba Mais",
   },
 ];
 
@@ -65,27 +65,27 @@ export interface PainPointItem {
 export const PAIN_POINTS: readonly PainPointItem[] = [
   {
     number: "01",
-    title: "Sistemas desconectados e retrabalho manual",
+    title: "Sistemas Desconectados",
     description:
-      "Loja virtual, CRM, logística, Correios e notas XML não conversam com o ERP. A equipe perde horas digitando pedidos manualmente e corrigindo falhas de estoque e entrega.",
+      "Plataformas e canais isolados que não se comunicam com o seu ERP.",
   },
   {
     number: "02",
-    title: "ERP engessado fora da realidade do negócio",
+    title: "Retrabalho Manual",
     description:
-      "A ferramenta tem potencial, mas não foi moldada às regras da sua operação. O resultado são processos lentos e setores voltando para planilhas paralelas.",
+      "Equipes perdendo horas digitando dados e corrigindo falhas de processos.",
   },
   {
     number: "03",
-    title: "Decisões no escuro por falta de visibilidade",
+    title: "Falta de Visibilidade",
     description:
-      "Cada área controla os números de um jeito e a gestão demora dias para consolidar relatórios — tomando decisões críticas com dados incompletos ou atrasados.",
+      "Gestão sem indicadores em tempo real para tomada de decisões seguras.",
   },
   {
     number: "04",
-    title: "Operação travada e TI sobrecarregada",
+    title: "ERP Engessado",
     description:
-      "Servidores físicos limitados, demandas acumuladas e um time interno preso apagando incêndios, sem fôlego para evoluir a tecnologia da empresa.",
+      "Sistema fora da realidade do negócio, gerando lentidão e travando a rotina.",
   },
 ];
 

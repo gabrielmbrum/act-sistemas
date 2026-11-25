@@ -25,6 +25,7 @@ const leadSchema = z.object({
     .max(1000, "A mensagem deve ter no máximo 1000 caracteres.")
     .optional()
     .or(z.literal("")),
+  website: z.string().optional(),
 });
 
 export type LeadFormData = z.infer<typeof leadSchema>;
@@ -36,6 +37,7 @@ export type LeadInput = {
   company: string;
   interest: string;
   message?: string;
+  website?: string;
 };
 
 export interface SubmitLeadResponse {
@@ -47,6 +49,15 @@ export interface SubmitLeadResponse {
 export async function submitLeadAction(
   data: LeadInput
 ): Promise<SubmitLeadResponse> {
+  // Proteção Anti-Spam (Honeypot): se o campo invisível foi preenchido por bot/scraper, descarta silenciosamente
+  if (data.website && data.website.trim().length > 0) {
+    console.warn("🛡️ [HONEYPOT] Tentativa de spam descartada silenciosamente (campo preenchido).");
+    return {
+      success: true,
+      message: "Solicitação recebida com sucesso! Nossa equipe entrará em contato em breve.",
+    };
+  }
+
   const result = leadSchema.safeParse(data);
 
   if (!result.success) {

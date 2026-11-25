@@ -9,6 +9,7 @@ export interface FormState {
   company: string;
   interest: string;
   message: string;
+  website?: string;
 }
 
 interface LeadFormFieldsProps {
@@ -33,6 +34,23 @@ export function LeadFormFields({
 }: LeadFormFieldsProps) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-4">
+      {/* Campo Honeypot anti-spam (invisível para humanos, armadilha para bots) */}
+      <div
+        aria-hidden="true"
+        className="absolute opacity-0 -z-50 pointer-events-none h-0 w-0 overflow-hidden select-none"
+        tabIndex={-1}
+      >
+        <label htmlFor="website">Website (deixe em branco se for humano)</label>
+        <input
+          id="website"
+          type="text"
+          name="website"
+          value={form.website || ""}
+          onChange={(e) => onChange("website", e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-medium text-theme-text mb-1.5">Nome completo *</label>

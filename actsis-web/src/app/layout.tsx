@@ -46,12 +46,22 @@ export const metadata: Metadata = {
     description:
       "Consultoria especializada em ERP TOTVS® Protheus, Integrações via API, Fábrica de Software e Dashboards Power BI.",
     siteName: "Act Sistemas",
+    images: [
+      {
+        url: "https://actsis.com.br/images/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Act Sistemas | Consultoria ERP TOTVS® Protheus e Integrações",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Act Sistemas | Consultoria ERP TOTVS® Protheus",
     description:
       "Consultoria especializada em ERP TOTVS® Protheus, Integrações via API e Dashboards em Power BI.",
+    images: ["https://actsis.com.br/images/og-image.png"],
   },
 };
 
