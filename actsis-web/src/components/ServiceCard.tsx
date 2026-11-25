@@ -101,7 +101,18 @@ export function ServiceCard({ service, isActive, onSelect }: ServiceCardProps) {
           >
             <Link
               href="#contato"
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                window.dispatchEvent(
+                  new CustomEvent("select-service", {
+                    detail: { service: service.shortTitle },
+                  })
+                );
+                const contactSection = document.getElementById("contato");
+                if (contactSection) {
+                  contactSection.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
               className="inline-flex items-center gap-2 text-sm font-semibold text-theme-accent hover:text-theme-hover transition-colors group"
             >
               <span>{service.ctaLabel}</span>

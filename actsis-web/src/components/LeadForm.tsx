@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useTransition, type FormEvent } from "react";
+import { useState, useTransition, useEffect, type FormEvent } from "react";
 import { submitLeadAction } from "@/app/actions";
-import { INTEREST_OPTIONS } from "@/lib/content";
+import { INTEREST_OPTIONS, SERVICES } from "@/lib/content";
 import { LeadFormInfo } from "./LeadFormInfo";
 import { LeadFormSuccess } from "./LeadFormSuccess";
 import { LeadFormFields, type FormState } from "./LeadFormFields";
@@ -31,6 +31,56 @@ export function LeadForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [isPending, startTransition] = useTransition();
+
+  useEffect(() => {
+    // Permite ler parâmetro na URL se houver (ex: ?servico=...)
+    if (typeof window !== "undefined") {
+      const searchParams = new URLSearchParams(window.location.search);
+      const servicoParam = searchParams.get("servico");
+      if (servicoParam) {
+        const match =
+          SERVICES.find(
+            (s) =>
+              s.slug.toLowerCase() === servicoParam.toLowerCase() ||
+              s.shortTitle.toLowerCase() === servicoParam.toLowerCase()
+          )?.shortTitle ||
+          INTEREST_OPTIONS.find(
+            (opt) => opt.toLowerCase() === servicoParam.toLowerCase()
+          );
+
+        if (match) {
+          setForm((prev) => ({ ...prev, interest: match }));
+        }
+      }
+    }
+
+    const handleSelectService = (event: Event) => {
+      const customEvent = event as CustomEvent<{ service?: string }>;
+      const serviceName = customEvent.detail?.service;
+      if (
+        serviceName &&
+        (INTEREST_OPTIONS as readonly string[]).includes(serviceName)
+      ) {
+        setIsSuccess(false);
+        setForm((prev) => ({
+          ...prev,
+          interest: serviceName,
+        }));
+
+        setTimeout(() => {
+          const selectElement = document.getElementById("interest-select");
+          if (selectElement) {
+            selectElement.focus({ preventScroll: true });
+          }
+        }, 400);
+      }
+    };
+
+    window.addEventListener("select-service", handleSelectService);
+    return () => {
+      window.removeEventListener("select-service", handleSelectService);
+    };
+  }, []);
 
   const handleFieldChange = (field: keyof FormState, value: string) => {
     setForm((prev) => ({

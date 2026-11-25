@@ -1,5 +1,5 @@
 import type { FormEvent } from "react";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, ChevronDown, Loader2 } from "lucide-react";
 import { INTEREST_OPTIONS } from "@/lib/content";
 
 export interface FormState {
@@ -102,18 +102,26 @@ export function LeadFormFields({
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-theme-text mb-1.5">Como podemos ajudar? *</label>
-        <select
-          value={form.interest}
-          onChange={(e) => onChange("interest", e.target.value)}
-          className={`${inputClass} cursor-pointer`}
-        >
-          {INTEREST_OPTIONS.map((opt) => (
-            <option key={opt} value={opt} className="bg-theme-surface text-theme-text">
-              {opt}
-            </option>
-          ))}
-        </select>
+        <label htmlFor="interest-select" className="block text-xs font-medium text-theme-text mb-1.5">
+          Como podemos ajudar? *
+        </label>
+        <div className="relative">
+          <select
+            id="interest-select"
+            value={form.interest}
+            onChange={(e) => onChange("interest", e.target.value)}
+            className={`${inputClass} appearance-none pr-12 cursor-pointer peer`}
+          >
+            {INTEREST_OPTIONS.map((opt) => (
+              <option key={opt} value={opt} className="bg-theme-surface text-theme-text">
+                {opt}
+              </option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 flex items-center text-theme-muted peer-focus:text-theme-accent transition-colors">
+            <ChevronDown className="w-4 h-4" />
+          </div>
+        </div>
         {errors.interest && <p className="text-red-400 text-xs mt-1">{errors.interest[0]}</p>}
       </div>
 
