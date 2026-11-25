@@ -60,7 +60,7 @@ const jsonLd = {
   "@type": "Organization",
   name: "Act Sistemas",
   url: "https://actsis.com.br",
-  logo: "https://actsis.com.br/images/logo-dark.png",
+  logo: "https://actsis.com.br/images/logo-golden.png",
   description:
     "Consultoria especializada em ERP TOTVS® Protheus, Integrações via API, Fábrica de Software e Dashboards Power BI.",
   contactPoint: {

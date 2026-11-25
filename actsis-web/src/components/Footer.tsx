@@ -101,7 +101,7 @@ export function Footer() {
             aria-label="Act Sistemas - Voltar ao início"
           >
             <Image
-              src="/images/logo-golden.png"
+              src="/images/logo-golden.webp"
               alt="Act Sistemas"
               width={180}
               height={54}

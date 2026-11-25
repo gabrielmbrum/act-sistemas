@@ -100,7 +100,7 @@ export function ServiceCard({ service, isActive, onSelect }: ServiceCardProps) {
             transition={{ duration: 0.3, delay: 0.1 }}
           >
             <Link
-              href={`/servicos/${service.slug}`}
+              href="#contato"
               onClick={(e) => e.stopPropagation()}
               className="inline-flex items-center gap-2 text-sm font-semibold text-theme-accent hover:text-theme-hover transition-colors group"
             >

@@ -50,7 +50,7 @@ export function AboutSection() {
         <div className="lg:col-span-5 flex justify-center">
           <div className="relative aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl border border-theme-border shadow-2xl">
             <Image
-              src="/images/equipe1.jpg"
+              src="/images/equipe1.webp"
               alt="Equipe de Especialistas Act Sistemas"
               fill
               sizes="(max-width: 1024px) 100vw, 420px"

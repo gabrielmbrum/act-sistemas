@@ -6,7 +6,7 @@ interface WhatsAppButtonProps {
 }
 
 export function WhatsAppButton({
-  phoneNumber = "5511999999999",
+  phoneNumber = "5515998216052",
   message = "Olá! Gostaria de agendar uma consultoria com a Act Sistemas.",
 }: WhatsAppButtonProps) {
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;

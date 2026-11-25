@@ -25,7 +25,7 @@ export function Header() {
             aria-label="Act Sistemas - Voltar ao início"
           >
             <Image
-              src="/images/logo-golden.png"
+              src="/images/logo-golden.webp"
               alt="Act Sistemas"
               width={260}
               height={72}
@@ -54,7 +54,7 @@ export function Header() {
             aria-label="Act Sistemas - Voltar ao início"
           >
             <Image
-              src="/images/logo-golden.png"
+              src="/images/logo-golden.webp"
               alt="Act Sistemas"
               width={260}
               height={72}

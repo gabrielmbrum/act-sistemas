@@ -20,7 +20,7 @@ export function ContinuousBackground() {
         className="relative h-[115%] w-full will-change-transform opacity-10"
       >
         <Image
-          src="/images/triangle.jpg"
+          src="/images/triangle.webp"
           alt="Fundo Act Sistemas"
           fill
           priority
