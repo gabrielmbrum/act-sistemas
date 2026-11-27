@@ -14,6 +14,8 @@
   --color-theme-cta-text: #08070d;
 
   /* Tipografia */
+  --font-sans: var(--font-body-family), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading-family), ui-sans-serif, system-ui, sans-serif;
   --color-theme-text: #f5f3ff;
   --color-theme-muted: #b8a5d6;
 
@@ -51,6 +53,17 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
 }
 
 @keyframes marquee {

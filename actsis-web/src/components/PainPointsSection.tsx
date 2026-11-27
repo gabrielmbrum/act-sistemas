@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { PAIN_POINTS } from "@/lib/content";
 
@@ -27,23 +25,13 @@ export function PainPointsSection() {
                 OS OBSTÁCULOS
               </span>
 
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-theme-text leading-tight">
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-theme-text leading-tight">
                 Sua empresa não deveria perder tempo lutando contra o próprio sistema.
               </h2>
 
               <p className="mt-4 sm:mt-5 text-sm sm:text-base font-light text-theme-muted leading-relaxed max-w-md">
                 Empresas que crescem rápido acabam enfrentando desafios parecidos na sua operação.
               </p>
-
-              <div className="hidden lg:block mt-8">
-                <Link
-                  href="#contato"
-                  className="inline-flex items-center gap-2 rounded-xl bg-theme-accent hover:bg-theme-hover text-theme-cta-text font-semibold px-6 py-3.5 transition-colors"
-                >
-                  <span>Falar com um especialista</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
             </div>
 
             {/* Coluna Direita: Grade 2x2 com os 4 Problemas */}
@@ -62,7 +50,7 @@ export function PainPointsSection() {
                       <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-theme-accent text-theme-cta-text font-bold text-base sm:text-lg flex items-center justify-center shrink-0">
                         {item.number}
                       </div>
-                      <h3 className="text-xl sm:text-[22px] lg:text-2xl font-bold tracking-tight text-theme-text leading-snug">
+                      <h3 className="text-lg sm:text-xl font-bold tracking-tight text-theme-text leading-snug">
                         {item.title}
                       </h3>
                     </div>
@@ -71,17 +59,6 @@ export function PainPointsSection() {
                     </p>
                   </motion.div>
                 ))}
-              </div>
-
-              {/* Botão no Mobile (abaixo dos tópicos) */}
-              <div className="mt-10 lg:hidden">
-                <Link
-                  href="#contato"
-                  className="inline-flex items-center gap-2 rounded-xl bg-theme-accent hover:bg-theme-hover text-theme-cta-text font-semibold px-6 py-3.5 transition-colors"
-                >
-                  <span>Falar com um especialista</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
               </div>
             </div>
           </div>

@@ -1,7 +1,6 @@
 import { HeroSection } from "@/components/HeroSection";
 import { PainPointsSection } from "@/components/PainPointsSection";
 import { ServiceGrid } from "@/components/ServiceGrid";
-import { ClientLogoMarquee } from "@/components/ClientLogoMarquee";
 import { AboutSection } from "@/components/AboutSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { LeadForm } from "@/components/LeadForm";
@@ -17,9 +16,6 @@ export default function Home() {
 
       {/* Seção de Serviços em Accordion Horizontal */}
       <ServiceGrid />
-
-      {/* Faixa de Prova Social com Logos de Clientes (Marquee Infinito) */}
-      <ClientLogoMarquee />
 
       {/* Seção Sobre Nós / Expertise com Métricas Animadas */}
       <AboutSection />

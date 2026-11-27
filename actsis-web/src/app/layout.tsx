@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { fontVariables } from "@/lib/fonts";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContinuousBackground } from "@/components/ContinuousBackground";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://actsis.com.br"),
+  icons: {
+    icon: "/images/logo-triangle-icon2.png",
+    shortcut: "/images/logo-triangle-icon2.png",
+    apple: "/images/logo-triangle-icon2.png",
+  },
   title: {
     default: "Act Sistemas | Consultoria ERP TOTVS® Protheus e Integrações",
     template: "%s | Act Sistemas",
@@ -86,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`${plusJakartaSans.variable} h-full antialiased`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${fontVariables} h-full antialiased`}>
       <head>
         <script
           type="application/ld+json"

@@ -45,13 +45,13 @@ export function ServiceCard({ service, isActive, onSelect }: ServiceCardProps) {
         }
       }}
       className={cn(
-        "relative flex flex-col justify-between rounded-2xl bg-theme-surface p-6 sm:p-7 lg:p-8 transition-all duration-500 ease-out select-none lg:h-[360px]",
+        "relative flex flex-col justify-between rounded-2xl bg-theme-surface p-6 sm:p-7 lg:p-8 min-w-0 overflow-hidden transition-[flex,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] select-none lg:h-[360px]",
         isActive
           ? "border border-theme-accent/60 shadow-lg shadow-theme-accent/5 lg:flex-[2.4]"
           : "border border-theme-border hover:border-theme-accent/50 cursor-pointer lg:flex-1"
       )}
     >
-      <div className="flex flex-col">
+      <div className="flex flex-col min-w-0">
         {/* Topo Esquerdo: Ícone */}
         <div className="flex items-center justify-between">
           <Icon className="w-8 h-8 text-theme-accent" strokeWidth={1.75} />
@@ -75,9 +75,16 @@ export function ServiceCard({ service, isActive, onSelect }: ServiceCardProps) {
             <motion.div
               key={`desc-${service.slug}`}
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
+              animate={{
+                opacity: 1,
+                height: "auto",
+                transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+              }}
+              exit={{
+                opacity: 0,
+                height: 0,
+                transition: { duration: 0.22, ease: "easeOut" },
+              }}
               className="overflow-hidden"
             >
               <div className="lg:min-w-[280px]">

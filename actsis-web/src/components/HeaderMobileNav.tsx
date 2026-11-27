@@ -16,7 +16,7 @@ export function HeaderMobileNav({
   return (
     <div
       id="mobile-nav"
-      className="border-b border-theme-surface bg-theme-bg/95 px-6 pt-3 pb-6 backdrop-blur-md lg:hidden"
+      className="border-t border-theme-border/40 px-6 pt-3 pb-6 lg:hidden"
     >
       <nav
         className="flex flex-col space-y-2.5 text-sm font-light text-theme-text/90"
@@ -26,25 +26,16 @@ export function HeaderMobileNav({
         <Link
           href="/#servicos"
           onClick={onClose}
-          className="px-3 py-2 rounded-md hover:bg-theme-surface"
+          className="px-3 py-2 rounded-md transition-colors hover:bg-theme-surface hover:text-theme-accent"
         >
           Serviços
         </Link>
 
-        {/* 2. Clientes */}
-        <Link
-          href="/#clientes"
-          onClick={onClose}
-          className="px-3 py-2 rounded-md hover:bg-theme-surface"
-        >
-          Clientes
-        </Link>
-
-        {/* 3. Sobre Nós */}
+        {/* 2. Sobre Nós */}
         <Link
           href="/#sobre"
           onClick={onClose}
-          className="px-3 py-2 rounded-md hover:bg-theme-surface"
+          className="px-3 py-2 rounded-md transition-colors hover:bg-theme-surface hover:text-theme-accent"
         >
           Sobre Nós
         </Link>
@@ -53,7 +44,7 @@ export function HeaderMobileNav({
         <Link
           href="/#depoimentos"
           onClick={onClose}
-          className="px-3 py-2 rounded-md hover:bg-theme-surface"
+          className="px-3 py-2 rounded-md transition-colors hover:bg-theme-surface hover:text-theme-accent"
         >
           Depoimentos
         </Link>
@@ -62,7 +53,7 @@ export function HeaderMobileNav({
         <Link
           href="/#contato"
           onClick={onClose}
-          className="px-3 py-2 rounded-md hover:bg-theme-surface"
+          className="px-3 py-2 rounded-md transition-colors hover:bg-theme-surface hover:text-theme-accent"
         >
           Contatos
         </Link>

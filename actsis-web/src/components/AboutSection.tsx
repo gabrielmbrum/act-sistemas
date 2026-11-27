@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { CounterNumber } from "./CounterNumber";
+import { EndToEndCycleDiagram } from "./EndToEndCycleDiagram";
 
 interface MetricData {
   readonly value: number;
@@ -46,22 +46,9 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Coluna Direita: Imagem da Equipe */}
+        {/* Coluna Direita: Diagrama Interativo do Ciclo Ponta a Ponta */}
         <div className="lg:col-span-5 flex justify-center">
-          <div className="relative aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl border border-theme-border shadow-2xl">
-            <Image
-              src="/images/equipe1.webp"
-              alt="Equipe de Especialistas Act Sistemas"
-              fill
-              sizes="(max-width: 1024px) 100vw, 420px"
-              className="object-cover object-center transition-transform duration-500 hover:scale-105"
-            />
-            {/* Gradiente sutil inferior */}
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-zinc-950/40 via-transparent to-transparent pointer-events-none"
-              aria-hidden="true"
-            />
-          </div>
+          <EndToEndCycleDiagram />
         </div>
       </div>
     </section>
