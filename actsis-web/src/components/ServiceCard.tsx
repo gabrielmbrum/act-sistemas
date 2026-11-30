@@ -139,6 +139,8 @@ export function ServiceCard({
               <h3 className="mt-5 sm:mt-6 font-bold text-base lg:text-lg text-theme-text">
                 {service.shortTitle}
               </h3>
+
+              <p className="sr-only">{service.description}</p>
             </div>
 
             <div className="mt-6 pt-2">

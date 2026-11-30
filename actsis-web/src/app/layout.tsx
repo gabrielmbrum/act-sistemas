@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { fontVariables } from "@/lib/fonts";
+import { SERVICES } from "@/lib/content";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContinuousBackground } from "@/components/ContinuousBackground";
@@ -8,6 +9,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://actsis.com.br"),
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/images/logo-triangle-icon2.png",
     shortcut: "/images/logo-triangle-icon2.png",
@@ -72,10 +76,29 @@ const jsonLd = {
   logo: "https://actsis.com.br/images/logo-golden.png",
   description:
     "Consultoria especializada em ERP TOTVS® Protheus, Integrações via API, Fábrica de Software e Dashboards Power BI.",
+  sameAs: [
+    "https://www.linkedin.com/company/actual-sistema",
+    "https://www.instagram.com/actual_sistemas/",
+    "https://www.facebook.com/profile.php?id=100085422735171",
+  ],
   contactPoint: {
     "@type": "ContactPoint",
+    telephone: "+55-15-99821-6052",
     contactType: "sales",
-    availableLanguage: "Portuguese",
+    areaServed: "BR",
+    availableLanguage: ["Portuguese"],
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Serviços de Consultoria e Tecnologia ERP",
+    itemListElement: SERVICES.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.shortTitle,
+        description: service.description,
+      },
+    })),
   },
 };
 
