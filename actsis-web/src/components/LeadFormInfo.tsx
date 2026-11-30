@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 const BENEFITS = [
   "Diagnóstico direto com consultor sênior",
@@ -29,12 +29,6 @@ export function LeadFormInfo() {
           </li>
         ))}
       </ul>
-
-      {/* Bloco discreto de confiança no rodapé */}
-      <div className="mt-10 pt-6 border-t border-theme-border/60 flex items-center gap-2.5 text-xs text-theme-muted">
-        <Clock className="h-4 w-4 text-theme-accent shrink-0" />
-        <span>Retorno em até 1 dia útil.</span>
-      </div>
     </div>
   );
 }

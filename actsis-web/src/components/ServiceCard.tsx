@@ -60,93 +60,95 @@ export function ServiceCard({
         }
       }}
       className={cn(
-        "relative flex flex-col justify-between rounded-2xl bg-theme-surface p-6 sm:p-7 lg:p-8 min-w-0 overflow-hidden transition-[flex,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] select-none lg:h-[360px]",
+        "relative flex flex-col justify-between rounded-2xl bg-theme-surface p-6 sm:p-7 lg:p-8 min-w-0 overflow-hidden transition-[flex,border-color,box-shadow] delay-75 duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] select-none lg:h-[360px]",
         isActive
           ? "border border-theme-accent/60 shadow-lg shadow-theme-accent/5 lg:flex-[2.4]"
           : "border border-theme-border hover:border-theme-accent/50 cursor-pointer lg:flex-1"
       )}
     >
-      <div className="flex flex-col min-w-0">
-        {/* Topo Esquerdo: Ícone */}
-        <div className="flex items-center justify-between">
-          <Icon className="w-8 h-8 text-theme-accent" strokeWidth={1.75} />
-        </div>
-
-        {/* Título */}
-        <h3
-          className={cn(
-            "mt-5 sm:mt-6 font-bold transition-colors duration-300",
-            isActive
-              ? "text-xl md:text-2xl text-theme-accent"
-              : "text-base lg:text-lg text-theme-text"
-          )}
-        >
-          {service.shortTitle}
-        </h3>
-
-        {/* Descrição com Fade-in e Animação Fluida */}
-        <AnimatePresence initial={false}>
-          {isActive && (
-            <motion.div
-              key={`desc-${service.slug}`}
-              initial={{ opacity: 0, height: 0 }}
-              animate={{
-                opacity: 1,
-                height: "auto",
-                transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-              }}
-              exit={{
-                opacity: 0,
-                height: 0,
-                transition: { duration: 0.22, ease: "easeOut" },
-              }}
-              className="overflow-hidden"
-            >
-              <div className="lg:min-w-[280px]">
-                <p className="mt-3 text-sm sm:text-base font-light text-theme-muted leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      {/* Rodapé Esquerdo */}
-      <div className="mt-6 pt-2">
+      <AnimatePresence mode="wait" initial={false}>
         {isActive ? (
           <motion.div
+            key="active"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, delay: 0.1 }}
+            animate={{
+              opacity: 1,
+              transition: { duration: 0.24, delay: 0.16, ease: "easeOut" },
+            }}
+            exit={{
+              opacity: 0,
+              transition: { duration: 0.12, ease: "easeIn" },
+            }}
+            className="flex h-full flex-col justify-between min-w-0"
           >
-            <Link
-              href="#contato"
-              onClick={(e) => {
-                e.stopPropagation();
-                window.dispatchEvent(
-                  new CustomEvent("select-service", {
-                    detail: { service: service.shortTitle },
-                  })
-                );
-                const contactSection = document.getElementById("contato");
-                if (contactSection) {
-                  contactSection.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-theme-accent hover:text-theme-hover transition-colors group"
-            >
-              <span>{service.ctaLabel}</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center justify-between">
+                <Icon className="w-8 h-8 text-theme-accent" strokeWidth={1.75} />
+              </div>
+
+              <h3 className="mt-5 sm:mt-6 font-bold text-xl md:text-2xl text-theme-accent">
+                {service.shortTitle}
+              </h3>
+
+              <p className="mt-3 text-sm sm:text-base font-light text-theme-muted leading-relaxed">
+                {service.description}
+              </p>
+            </div>
+
+            <div className="mt-6 pt-2">
+              <Link
+                href="#contato"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  window.dispatchEvent(
+                    new CustomEvent("select-service", {
+                      detail: { service: service.shortTitle },
+                    })
+                  );
+                  const contactSection = document.getElementById("contato");
+                  if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-theme-accent hover:text-theme-hover transition-colors group"
+              >
+                <span>{service.ctaLabel}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
           </motion.div>
         ) : (
-          <div className="flex items-center">
-            <Maximize2 className="w-4 h-4 text-theme-accent" />
-          </div>
+          <motion.div
+            key="inactive"
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: 1,
+              transition: { duration: 0.24, delay: 0.16, ease: "easeOut" },
+            }}
+            exit={{
+              opacity: 0,
+              transition: { duration: 0.12, ease: "easeIn" },
+            }}
+            className="flex h-full flex-col justify-between min-w-0"
+          >
+            <div className="flex flex-col min-w-0">
+              <div className="flex items-center justify-between">
+                <Icon className="w-8 h-8 text-theme-accent" strokeWidth={1.75} />
+              </div>
+
+              <h3 className="mt-5 sm:mt-6 font-bold text-base lg:text-lg text-theme-text">
+                {service.shortTitle}
+              </h3>
+            </div>
+
+            <div className="mt-6 pt-2">
+              <div className="flex items-center">
+                <Maximize2 className="w-4 h-4 text-theme-accent" />
+              </div>
+            </div>
+          </motion.div>
         )}
-      </div>
+      </AnimatePresence>
 
       {/* Barra sutil de progresso da rotação automática */}
       {isActive && isAutoPlaying && (
