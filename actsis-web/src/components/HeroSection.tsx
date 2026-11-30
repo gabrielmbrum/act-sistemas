@@ -4,18 +4,20 @@ export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-screen w-full items-center px-6 pt-24 pb-16 sm:px-12 lg:px-20 lg:pt-0"
+      className="relative flex min-h-screen w-full items-center px-6 pt-24 pb-16 sm:px-10 lg:px-[5vw] xl:px-[6vw] lg:pt-0"
     >
-      {/* Conteúdo Central com Escala Reduzida e Equilibrada */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl">
-        <div className="max-w-4xl">
-          {/* Frase de Efeito com destaque em negrito e quebra forçada */}
-          <h1 className="mb-4 text-3xl md:text-4xl font-light tracking-tight text-theme-text leading-tight">
-            <strong className="font-bold text-theme-text">A Tecnologia que acelera sua empresa.</strong>
+      {/* Conteúdo Hero Adaptável e Proporcional à Largura da Tela */}
+      <div className="relative z-10 mx-auto w-full max-w-[1680px]">
+        <div className="w-full max-w-[min(100%,68rem)] lg:max-w-[78%] xl:max-w-[72%]">
+          {/* Frase de Efeito com escala fluida proporcional à largura */}
+          <h1 className="mb-5 sm:mb-6 text-[clamp(1.85rem,2.6vw,2.75rem)] font-light tracking-tight text-theme-text leading-[1.15]">
+            <strong className="font-bold text-theme-text">
+              A tecnologia que acelera sua empresa.
+            </strong>
           </h1>
 
-          {/* Subtítulo Institucional B2B */}
-          <p className="mb-6 sm:mb-7 text-sm sm:text-base font-light text-theme-text/80 leading-relaxed max-w-xl">
+          {/* Subtítulo Institucional B2B com largura lateral proporcional */}
+          <p className="mb-6 sm:mb-7 text-[clamp(0.95rem,1.2vw,1.25rem)] font-light text-theme-text/80 leading-relaxed max-w-[min(100%,46rem)] lg:max-w-[76%]">
             Há mais de 15 anos atuando com excelência na implantação,
             desenvolvimento, sustentação e infraestrutura cloud do ERP Protheus® Totvs®
           </p>

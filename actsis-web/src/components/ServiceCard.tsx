@@ -26,10 +26,20 @@ const ICON_MAP: Record<ServiceIconName, LucideIcon> = {
 interface ServiceCardProps {
   readonly service: ServiceItem;
   readonly isActive: boolean;
+  readonly isAutoPlaying: boolean;
+  readonly autoRotateMs: number;
+  readonly onHover: () => void;
   readonly onSelect: () => void;
 }
 
-export function ServiceCard({ service, isActive, onSelect }: ServiceCardProps) {
+export function ServiceCard({
+  service,
+  isActive,
+  isAutoPlaying,
+  autoRotateMs,
+  onHover,
+  onSelect,
+}: ServiceCardProps) {
   const Icon = ICON_MAP[service.icon];
 
   return (
@@ -37,6 +47,11 @@ export function ServiceCard({ service, isActive, onSelect }: ServiceCardProps) {
       role="button"
       tabIndex={isActive ? -1 : 0}
       aria-expanded={isActive}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") {
+          onHover();
+        }
+      }}
       onClick={onSelect}
       onKeyDown={(e) => {
         if (!isActive && (e.key === "Enter" || e.key === " ")) {
@@ -132,6 +147,19 @@ export function ServiceCard({ service, isActive, onSelect }: ServiceCardProps) {
           </div>
         )}
       </div>
+
+      {/* Barra sutil de progresso da rotação automática */}
+      {isActive && isAutoPlaying && (
+        <motion.div
+          key={`progress-${service.slug}`}
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: autoRotateMs / 1000, ease: "linear" }}
+          style={{ transformOrigin: "left" }}
+          className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-theme-accent/70"
+          aria-hidden="true"
+        />
+      )}
     </article>
   );
 }

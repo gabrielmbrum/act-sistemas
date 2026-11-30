@@ -60,7 +60,7 @@ export function Header() {
           : "bg-transparent border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-20 items-center justify-between px-6 lg:justify-center lg:px-8">
+      <div className="mx-auto flex h-20 w-full max-w-[1680px] items-center justify-between px-6 sm:px-10 lg:px-[5vw] xl:px-[6vw]">
         {/* Barra Mobile (Logo na esquerda, hambúrguer na direita) */}
         <div className="flex w-full items-center justify-between lg:hidden">
           <Link
@@ -89,13 +89,13 @@ export function Header() {
           </button>
         </div>
 
-        {/* Grupo Centralizado Desktop Estilo TOTVS (Logo + Links + CTA) */}
-        <div className="hidden lg:flex items-center gap-7 xl:gap-9">
+        {/* Barra Desktop Proporcional à Largura da Tela (Logo à esquerda, Links ao centro, CTA à direita) */}
+        <div className="hidden w-full lg:grid lg:grid-cols-[1fr_auto_1fr] items-center gap-8">
           {/* Logo Actsis */}
           <Link
             href="/"
             onClick={handleLogoClick}
-            className="flex items-center shrink-0 pr-1"
+            className="flex items-center justify-self-start shrink-0"
             aria-label="Act Sistemas - Voltar ao início"
           >
             <Image
@@ -104,13 +104,13 @@ export function Header() {
               width={260}
               height={72}
               priority
-              className="h-12 w-auto object-contain"
+              className="h-11 xl:h-12 w-auto object-contain"
             />
           </Link>
 
-          {/* Links Centrais na ordem exata de aparição no site */}
+          {/* Links Centrais com espaçamento proporcional à viewport */}
           <nav
-            className="flex items-center gap-6 xl:gap-7 text-[12.5px] font-light tracking-normal text-theme-text/90"
+            className="flex items-center justify-self-center gap-[clamp(1.75rem,3.2vw,4rem)] text-[13.5px] xl:text-sm font-light tracking-wide text-theme-text/90"
             aria-label="Navegação Principal"
           >
             {/* 1. Serviços */}
@@ -135,10 +135,10 @@ export function Header() {
           </nav>
 
           {/* Botão CTA Desktop */}
-          <div className="flex items-center shrink-0 pl-1">
+          <div className="flex items-center justify-self-end shrink-0">
             <Link
               href="/#contato"
-              className="rounded-full bg-theme-accent px-4 py-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-theme-cta-text shadow-md shadow-theme-accent/20 transition-all hover:bg-theme-hover hover:scale-105 active:scale-95"
+              className="rounded-full bg-theme-accent px-5 py-2 text-[11px] xl:text-xs font-semibold uppercase tracking-wider text-theme-cta-text shadow-md shadow-theme-accent/20 transition-all hover:bg-theme-hover hover:scale-105 active:scale-95"
             >
               Entre em Contato
             </Link>
