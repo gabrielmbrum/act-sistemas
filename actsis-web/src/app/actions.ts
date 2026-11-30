@@ -2,22 +2,68 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { headers } from "next/headers";
 import { Resend } from "resend";
 import { z } from "zod";
 import { INTEREST_OPTIONS } from "@/lib/content";
 import { generateLeadEmailHtml, generateLeadEmailText } from "@/lib/emailTemplate";
 
+// Rate Limiting em memória por IP (máximo 3 envios a cada 10 minutos)
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 3;
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  // Limpeza oportunista de entradas expiradas
+  for (const [key, entry] of rateLimitStore.entries()) {
+    if (now > entry.resetAt) {
+      rateLimitStore.delete(key);
+    }
+  }
+
+  const current = rateLimitStore.get(ip);
+  if (!current || now > current.resetAt) {
+    rateLimitStore.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+
+  if (current.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return false;
+  }
+
+  current.count += 1;
+  return true;
+}
+
+function sanitizeHeaderValue(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
 const leadSchema = z.object({
-  name: z.string().trim().min(2, "Informe seu nome completo (mínimo 2 caracteres)."),
-  email: z.string().trim().email("Informe um e-mail corporativo válido."),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Informe seu nome completo (mínimo 2 caracteres).")
+    .max(120, "O nome deve ter no máximo 120 caracteres."),
+  email: z
+    .string()
+    .trim()
+    .max(150, "O e-mail deve ter no máximo 150 caracteres.")
+    .email("Informe um e-mail corporativo válido."),
   phone: z
     .string()
     .trim()
+    .max(30, "Número de telefone inválido.")
     .refine((val) => {
       const digits = val.replace(/\D/g, "");
       return digits.length >= 10 && digits.length <= 11;
     }, "Informe um número com DDD válido (pelo menos 10 dígitos)."),
-  company: z.string().trim().min(2, "Informe o nome da sua empresa."),
+  company: z
+    .string()
+    .trim()
+    .min(2, "Informe o nome da sua empresa.")
+    .max(120, "O nome da empresa deve ter no máximo 120 caracteres."),
   interest: z.enum(INTEREST_OPTIONS),
   message: z
     .string()
@@ -26,6 +72,7 @@ const leadSchema = z.object({
     .optional()
     .or(z.literal("")),
   website: z.string().optional(),
+  turnstileToken: z.string().optional(),
 });
 
 export type LeadFormData = z.infer<typeof leadSchema>;
@@ -38,6 +85,7 @@ export type LeadInput = {
   interest: string;
   message?: string;
   website?: string;
+  turnstileToken?: string;
 };
 
 export interface SubmitLeadResponse {
@@ -56,6 +104,51 @@ export async function submitLeadAction(
       success: true,
       message: "Solicitação recebida com sucesso! Nossa equipe entrará em contato em breve.",
     };
+  }
+
+  // Rate Limiting por IP (máximo 3 envios a cada 10 minutos)
+  const reqHeaders = await headers();
+  const forwardedFor = reqHeaders.get("x-forwarded-for");
+  const clientIp = forwardedFor?.split(",")[0]?.trim() || reqHeaders.get("x-real-ip") || "unknown";
+
+  if (!checkRateLimit(clientIp)) {
+    console.warn(`🛡️ [RATE LIMIT] Limite de envios excedido para o IP: ${clientIp}`);
+    return {
+      success: false,
+      message: "Muitas tentativas de envio em sequência. Por favor, aguarde alguns minutos antes de tentar novamente.",
+    };
+  }
+
+  // Verificação Cloudflare Turnstile (ativa automaticamente se TURNSTILE_SECRET_KEY estiver configurada no servidor)
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    if (!data.turnstileToken) {
+      return {
+        success: false,
+        message: "Por favor, conclua a verificação de segurança anti-bot antes de enviar.",
+      };
+    }
+
+    try {
+      const verifyRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          secret: turnstileSecret,
+          response: data.turnstileToken,
+          remoteip: clientIp,
+        }),
+      });
+      const verifyJson = (await verifyRes.json()) as { success?: boolean };
+      if (!verifyJson.success) {
+        return {
+          success: false,
+          message: "Falha na verificação de segurança anti-bot. Recarregue a página e tente novamente.",
+        };
+      }
+    } catch (err) {
+      console.error("⚠️ [TURNSTILE] Erro ao validar token Turnstile:", err);
+    }
   }
 
   const result = leadSchema.safeParse(data);
@@ -121,11 +214,15 @@ export async function submitLeadAction(
   }
 
   try {
+    const safeName = sanitizeHeaderValue(result.data.name);
+    const safeCompany = sanitizeHeaderValue(result.data.company);
+    const safeInterest = sanitizeHeaderValue(result.data.interest);
+
     const { data: resendData, error: resendError } = await resend.emails.send({
       from: fromEmail,
       to: toEmail,
-      replyTo: result.data.email,
-      subject: `🎯 Novo Lead: ${result.data.name} — ${result.data.company} (${result.data.interest})`,
+      replyTo: sanitizeHeaderValue(result.data.email),
+      subject: `🎯 Novo Lead: ${safeName} — ${safeCompany} (${safeInterest})`,
       html: generateLeadEmailHtml(result.data),
       text: generateLeadEmailText(result.data),
       attachments: attachments.length > 0 ? attachments : undefined,

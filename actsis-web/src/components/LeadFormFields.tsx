@@ -1,4 +1,5 @@
 import type { FormEvent } from "react";
+import Link from "next/link";
 import { ArrowRight, ChevronDown, Loader2 } from "lucide-react";
 import { INTEREST_OPTIONS } from "@/lib/content";
 
@@ -161,8 +162,15 @@ export function LeadFormFields({
             </>
           )}
         </button>
-        <p className="text-xs text-theme-muted/80 text-center mt-3">
-          Seus dados estão protegidos conforme a LGPD. Não enviamos spam.
+        <p className="text-xs text-theme-muted/80 text-center mt-3 leading-relaxed">
+          Ao enviar, você concorda com nossa{" "}
+          <Link
+            href="/politica-de-privacidade"
+            className="text-theme-accent hover:text-theme-hover underline underline-offset-2 transition-colors"
+          >
+            Política de Privacidade
+          </Link>
+          . Seus dados estão protegidos conforme a LGPD.
         </p>
       </div>
     </form>

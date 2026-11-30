@@ -83,7 +83,7 @@ const jsonLd = {
   ],
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+55-15-99821-6052",
+    telephone: "+55-15-99999-9999",
     contactType: "sales",
     areaServed: "BR",
     availableLanguage: ["Portuguese"],

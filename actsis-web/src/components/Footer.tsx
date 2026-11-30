@@ -129,11 +129,18 @@ export function Footer() {
         {/* Divisor Horizontal */}
         <div className="max-w-6xl mx-auto border-t border-theme-border my-8" />
 
-        {/* Bloco Inferior: Copyright + Nota Legal */}
+        {/* Bloco Inferior: Copyright + Links Legais + Nota Legal */}
         <div className="flex flex-col items-center justify-center text-center">
-          <p className="text-xs sm:text-sm text-theme-muted">
-            &copy; {CURRENT_YEAR} Act Sistemas
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm text-theme-muted">
+            <span>&copy; {CURRENT_YEAR} Act Sistemas</span>
+            <span aria-hidden="true" className="text-theme-border">•</span>
+            <Link
+              href="/politica-de-privacidade"
+              className="hover:text-theme-accent underline underline-offset-4 transition-colors"
+            >
+              Política de Privacidade e LGPD
+            </Link>
+          </div>
 
           <p className="text-xs text-theme-muted/75 max-w-3xl mx-auto mt-3 leading-relaxed">
             Esta empresa é independente e não tem vínculo, parceria ou homologação com a TOTVS&reg; S.A. Todas as marcas citadas pertencem aos seus respectivos proprietários.
