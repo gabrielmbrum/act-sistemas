@@ -10,16 +10,16 @@ const HEADER_HEIGHT_PX = 80;
 
 export function Header() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [isScrolledToPain, setIsScrolledToPain] = useState<boolean>(false);
+  const [isScrolledToHeroText, setIsScrolledToHeroText] = useState<boolean>(false);
 
   useEffect(() => {
     const updateHeaderState = () => {
-      const painSection = document.getElementById("cenarios");
-      if (painSection) {
-        const { top } = painSection.getBoundingClientRect();
-        setIsScrolledToPain(top <= HEADER_HEIGHT_PX);
+      const heroHeadline = document.getElementById("hero-headline");
+      if (heroHeadline) {
+        const { top } = heroHeadline.getBoundingClientRect();
+        setIsScrolledToHeroText(top <= HEADER_HEIGHT_PX);
       } else {
-        setIsScrolledToPain(window.scrollY > 20);
+        setIsScrolledToHeroText(window.scrollY > 20);
       }
     };
 
@@ -48,7 +48,7 @@ export function Header() {
     }
   };
 
-  const showSolidBackground = isScrolledToPain || isOpen;
+  const showSolidBackground = isScrolledToHeroText || isOpen;
 
   return (
     <header

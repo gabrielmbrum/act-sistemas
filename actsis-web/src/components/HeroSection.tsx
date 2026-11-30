@@ -10,7 +10,10 @@ export function HeroSection() {
       <div className="relative z-10 mx-auto w-full max-w-[1680px]">
         <div className="w-full max-w-[min(100%,68rem)] lg:max-w-[78%] xl:max-w-[72%]">
           {/* Frase de Efeito com escala fluida proporcional à largura */}
-          <h1 className="mb-5 sm:mb-6 text-[clamp(1.85rem,2.6vw,2.75rem)] font-light tracking-tight text-theme-text leading-[1.15]">
+          <h1
+            id="hero-headline"
+            className="mb-5 sm:mb-6 text-[clamp(1.85rem,2.6vw,2.75rem)] font-light tracking-tight text-theme-text leading-[1.15]"
+          >
             <strong className="font-bold text-theme-text">
               A tecnologia que acelera sua empresa.
             </strong>
